@@ -18,14 +18,14 @@ const FONT: [u8; 0x50] = [
 ];
 
 #[derive(Clone)]
-pub struct RAM {
+pub struct Memory {
     pub memory: [u8; 0x1000],
     pub stack: [u16; 16],
     last_program_end: usize,
     last_sprite_end: usize,
 }
 
-impl RAM {
+impl Memory {
     pub fn new() -> Self {
         let mut memory = Self {
             memory: [0; 0x1000],
@@ -34,15 +34,15 @@ impl RAM {
             last_sprite_end: 0,
         };
         memory.load_font();
-        return memory;
+        memory
     }
 
     pub fn load_program(&mut self, program: Vec<u8>) {
         let len = program.len();
-        for i in 0..len {
-            self.memory[i + self.last_program_end] = program[i];
+        for (i, c) in program.into_iter().enumerate() {
+            self.memory[i + self.last_program_end] = c;
         }
-        self.last_program_end = self.last_program_end + len;
+        self.last_program_end += len;
     }
 
     // pub fn load_sprite(&mut self, sprite: Vec<u8>) {

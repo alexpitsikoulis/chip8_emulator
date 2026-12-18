@@ -52,7 +52,7 @@ impl Component for Application {
             .height_request(840)
             .build();
         root.inline_css("background-color: black");
-        return root;
+        root
     }
 
     fn init(
@@ -115,7 +115,7 @@ impl Component for Application {
             emulator.start(
                 &mut model.display,
                 keyboard_receiver,
-                &sender.input_sender(),
+                sender.input_sender(),
             );
         });
 
@@ -144,7 +144,7 @@ impl Component for Application {
         root.set_child(Some(&frame));
 
         let widgets = Self::Widgets { screen };
-        return ComponentParts { model, widgets };
+        ComponentParts { model, widgets }
     }
 
     fn update_with_view(

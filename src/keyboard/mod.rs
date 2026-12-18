@@ -16,10 +16,10 @@ pub struct Keyboard {
 
 impl Keyboard {
     pub fn new(sender: Sender<u16>) -> Self {
-        return Self {
+        Self {
             keys: 0,
-            sender: sender,
-        };
+            sender,
+        }
     }
 
     pub fn change_key_state(&mut self, key: Key, pressed: bool) {
@@ -38,7 +38,7 @@ impl Keyboard {
                         let rhs = self.keys & rhs_mask;
 
                         if pressed {
-                            lhs = lhs | 1;
+                            lhs |= 1;
                         } else {
                             lhs = lhs >> 1 << 1;
                         }
@@ -62,7 +62,7 @@ impl Keyboard {
         let app_sender_ = app_sender.clone();
         controller.connect_key_pressed(move |_this, key, _code, _modifier| -> Inhibit {
             app_sender_.input(Message::KeyDown(key.to_lower()));
-            return Inhibit(false);
+            Inhibit(false)
         });
         let app_sender_ = app_sender.clone();
         controller.connect_key_released(move |_this, key, _code, _modifier| {

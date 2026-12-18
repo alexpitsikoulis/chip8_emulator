@@ -3,7 +3,7 @@ use super::*;
 
 #[test]
 fn test_sub_xy() {
-    let mut cpu = CPU::new();
+    let mut cpu = Cpu::new();
 
     cpu.registers[0] = 19;
     cpu.registers[1] = 7;
@@ -20,7 +20,7 @@ fn test_sub_xy() {
 
 #[test]
 fn test_add_xy() {
-    let mut cpu = CPU::new();
+    let mut cpu = Cpu::new();
 
     cpu.registers[0] = 5;
     cpu.registers[1] = 6;

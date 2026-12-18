@@ -6,16 +6,16 @@ use std::sync::mpsc::Receiver;
 
 #[derive(Clone)]
 pub struct Emulator {
-    cpu: cpu::CPU,
-    memory: memory::RAM,
+    cpu: cpu::Cpu,
+    memory: memory::Memory,
 }
 
 impl Emulator {
     pub fn new() -> Self {
-        return Self {
-            cpu: cpu::CPU::new(),
-            memory: memory::RAM::new(),
-        };
+        Self {
+            cpu: cpu::Cpu::new(),
+            memory: memory::Memory::new(),
+        }
     }
 
     pub fn load_program(&mut self, program: Vec<u8>) {

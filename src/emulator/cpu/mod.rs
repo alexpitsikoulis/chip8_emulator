@@ -8,7 +8,7 @@ use std::{
 };
 
 #[derive(Clone, Copy, Debug)]
-pub struct CPU {
+pub struct Cpu {
     registers: [u8; 16],
     program_counter: usize,
     i: usize,
@@ -17,7 +17,7 @@ pub struct CPU {
     sound_timer: u8,
 }
 
-impl CPU {
+impl Cpu {
     pub fn new() -> Self {
         return Self {
             registers: [0; 16],
